@@ -3,8 +3,6 @@
 * docker inspect --format='{{.HostConfig.Isolation}}' [container_name]
   -> If the output from this is "process" it might be worth mentioning.
 
-* Check for volume mounts, and if we can mount any folders like C:\ inside
-
 * Check permissions at:
   * C:/Windows/System32/containers (.def files here can change the security configuration of the container)  
   * C:\ProgramData\Docker\config\daemon.json has the docker daemon configuration so permissions here are very important
