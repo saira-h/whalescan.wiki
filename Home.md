@@ -11,3 +11,26 @@
 * Dangerous commands being used: E.g. Invoke-WebRequest
 
 * Look into mounted npipe:////./pipe/docker_engine
+
+* Looking at attached profiles depending on the information sensitivity of the container
+
+* Check docker history for insecure commands, e.g. Invoke-WebRequest
+
+* Check if there are any patches pending in the container
+
+* Verify images have health checks
+
+* Ensure docker ADD is not used in docker history. Docker COPY should be used
+* Ensure docker secrets are not included in docker history
+
+* Check how authenticity of packages is being checked, e.g. using GPG or other secure package mechanisms
+
+* Check there are no ports below 104 mapped to the container
+
+* Ensure network namespace is not shared, i.e. --nethost is not enabled
+
+* Ensure containers have a limit on memory, without which the host could go through a DOS
+
+
+DOCKER SWARM
+* Secrets are persisted in the container's root disk while it is running, and removed when it is stopped. Images should only be built from stopped containers. Mitigation would be encrypting the drive with bitlocker.
