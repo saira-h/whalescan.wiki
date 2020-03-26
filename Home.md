@@ -9,3 +9,5 @@
   * C:\Windows\System32\containers\wsc.def contains the settings of what containers can access, such as allowing a container to access a USB port for dongle access. This file applies those changes to all containers running on a host
 
 * Dangerous commands being used: E.g. Invoke-WebRequest
+
+* Look into mounted npipe:////./pipe/docker_engine
