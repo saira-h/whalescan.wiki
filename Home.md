@@ -1,5 +1,7 @@
 * Look into docker containers listening on port 2375/2376
 
+* Ensure no port mappings below 1024
+
 * docker inspect --format='{{.HostConfig.Isolation}}' [container_name]
   -> If the output from this is "process" it might be worth mentioning.
 
