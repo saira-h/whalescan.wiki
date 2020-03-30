@@ -10,6 +10,11 @@
   * C:\ProgramData\Docker\config\daemon.json has the docker daemon configuration so permissions here are very important
   * C:\Windows\System32\containers\wsc.def contains the settings of what containers can access, such as allowing a container to access a USB port for dongle access. This file applies those changes to all containers running on a host
 
+    "So I'd say it could be worth checking that the def files were owned and could only be changed by an administrator
+
+    for wsc.def If i recall correctly things like access to hardware can get exposed in there, so checking to see if access to hardware devices from containers has been added would be a good one"
+
+
 * Dangerous commands being used: E.g. Invoke-WebRequest
 
 * Look into mounted npipe:////./pipe/docker_engine
