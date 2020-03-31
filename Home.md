@@ -1,13 +1,15 @@
-* Look into docker containers listening on port 2375/2376
-
-* Ensure no port mappings below 1024
+* Look into docker containers listening on port 2375/2376 -- DONE
+ 
+* Look into service permissions of the docker service
 
 * docker inspect --format='{{.HostConfig.Isolation}}' [container_name]
   -> If the output from this is "process" it might be worth mentioning.
 
 * Check permissions at:
-  * C:/Windows/System32/containers (.def files here can change the security configuration of the container)  
+  * all def files in C:/Windows/System32/containers  
+
   * C:\ProgramData\Docker\config\daemon.json has the docker daemon configuration so permissions here are very important
+
   * C:\Windows\System32\containers\wsc.def contains the settings of what containers can access, such as allowing a container to access a USB port for dongle access. This file applies those changes to all containers running on a host
 
     "So I'd say it could be worth checking that the def files were owned and could only be changed by an administrator
